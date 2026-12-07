@@ -15,7 +15,11 @@
       const image=document.createElement("img");
       image.className="birdPhoto";
       const thumbnail = window.ATLAS_THUMBNAILS?.[bird.id];
-      if (thumbnail) image.src = thumbnail;
+      const original = bird.photo || bird.assets[1];
+      // If the thumbnail bundle is absent or the browser blocks an embedded
+      // image, show this same bird's reference JPEG in its existing card.
+      if (thumbnail) image.addEventListener("error", () => { image.src = original; }, {once:true});
+      image.src = thumbnail || original;
       image.alt="";
       image.loading="eager";
       image.decoding="async";
@@ -35,7 +39,7 @@
     orders.get(bird.ord).push(bird);
   }
   const largestFirst = [...orders.values()].sort((a,b) => b.length-a.length || a[0].id-b[0].id);
-  const narrowLayout = window.matchMedia("(width < 1280px)");
+  const narrowLayout = window.matchMedia("not all and (min-width: 1280px)");
   const indexButtons = new Map();
   const splitOrderAbove = 30;
   let columnSections = [], spans = [], lastCapacity = 0, longestLane = 0;
@@ -249,7 +253,7 @@
     if (!["Home","End","ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].includes(key)) return;
     e.preventDefault();
     if (key === "Home" || key === "End") {
-      focusBird(key === "Home" ? matches[0] : matches.at(-1));
+      focusBird(key === "Home" ? matches[0] : matches[matches.length - 1]);
       return;
     }
     const dir = key === "ArrowLeft" || key === "ArrowUp" ? -1 : 1;
@@ -345,7 +349,7 @@
     $("ribbonRange").value=max ? Math.round(position/max*1000) : 0;
     const frame=viewport.getBoundingClientRect();
     const shown=columnSections.map((s,i)=>({i,r:s.getBoundingClientRect()})).filter(({r})=>r.right>frame.left+3&&r.left<frame.right-3);
-    $("ribbonPosition").textContent=shown.length ? (shown[0].i+1)+"–"+(shown.at(-1).i+1)+" / "+t(activeMode==="orders"?"orderCount":"familyCount",{n:currentGroups.length}) : t(activeMode==="orders"?"orderCount":"familyCount",{n:currentGroups.length});
+    $("ribbonPosition").textContent=shown.length ? (shown[0].i+1)+"–"+(shown[shown.length - 1].i+1)+" / "+t(activeMode==="orders"?"orderCount":"familyCount",{n:currentGroups.length}) : t(activeMode==="orders"?"orderCount":"familyCount",{n:currentGroups.length});
   }
   const scrollMotion=()=>matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth";
   $("ribbonPrevious").onclick=()=>viewport.scrollBy({left:-viewport.clientWidth*.85,behavior:scrollMotion()});
@@ -634,8 +638,10 @@
     layout();apply();
     if(anchor)scrollToRibbonFamily(anchor);
   }
-  new ResizeObserver(layout).observe(viewport);
-  narrowLayout.addEventListener("change", layout);
+  if (window.ResizeObserver) new ResizeObserver(layout).observe(viewport);
+  else window.addEventListener("resize", layout);
+  if (narrowLayout.addEventListener) narrowLayout.addEventListener("change", layout);
+  else if (narrowLayout.addListener) narrowLayout.addListener(layout);
   viewport.addEventListener("scroll", clearTip, {capture:true, passive:true});
   for (const button of $("levelViews").children) button.onclick = () => {
     levelZoom = button.dataset.zoom === "large";
@@ -753,4 +759,5 @@
   window.AtlasEcology.init($("ecologyFilters"),()=>{apply();layout();});
 
   families();translatePage();
+  window.atlasInitialized = true;
 })();

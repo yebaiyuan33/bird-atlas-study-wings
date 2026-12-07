@@ -46,7 +46,7 @@
         const max=Math.max(0,list.scrollWidth-list.clientWidth);range.value=max?Math.round(list.scrollLeft/max*1000):0;range.disabled=!max;
         previous.disabled=list.scrollLeft<2;next.disabled=list.scrollLeft>=max-2;
         const bounds=list.getBoundingClientRect(),visible=[...list.children].map((n,i)=>({i,r:n.getBoundingClientRect()})).filter(x=>x.r.right>bounds.left+3&&x.r.left<bounds.right-3);
-        position.textContent=visible.length?(visible[0].i+1)+'–'+(visible.at(-1).i+1)+' / '+groups.length:'';
+        position.textContent=visible.length?(visible[0].i+1)+'–'+(visible[visible.length - 1].i+1)+' / '+groups.length:'';
       };
       list.addEventListener('scroll',sync,{passive:true});
       list.addEventListener('wheel',e=>{if(!e.shiftKey||e.ctrlKey||Math.abs(e.deltaX)>=Math.abs(e.deltaY))return;e.preventDefault();list.scrollLeft+=e.deltaY*(e.deltaMode===1?16:1);},{passive:false});

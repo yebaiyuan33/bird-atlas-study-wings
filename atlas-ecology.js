@@ -17,7 +17,7 @@
     more:["展开其余 {n} 个省级地区","Show {n} more province-level regions"],
     active:["已选 {n} 项","{n} selected"]
   };
-  const text=(key,values={})=>Object.entries(values).reduce((s,[k,v])=>s.replaceAll("{"+k+"}",v),words[key][I.language()==="en"?1:0]);
+  const text=(key,values={})=>Object.entries(values).reduce((s,[k,v])=>s.split("{"+k+"}").join(v),words[key][I.language()==="en"?1:0]);
   const label=(kind,key)=>data[kind]?.[key]?.[I.language()] || key;
   const el=(tag,cls,value)=>{const node=document.createElement(tag);if(cls)node.className=cls;if(value!=null)node.textContent=value;return node;};
   let host=null,change=()=>{},state={habitat:"",province:""},mode="catalog",ui={};
