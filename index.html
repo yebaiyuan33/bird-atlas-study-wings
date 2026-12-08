@@ -7,7 +7,7 @@
   <title>Discovering the Colours of China’s Nationally Protected Wild Birds</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="specimen.css?v=20261119-visual">
-  <link rel="stylesheet" href="atlas.css?v=20261203-photos">
+  <link rel="stylesheet" href="atlas.css?v=level-preview-54">
   <link rel="stylesheet" href="atlas-theme.css?v=20261119-visual">
   <link rel="stylesheet" href="atlas-comparison.css?v=20261119-visual">
   <link rel="stylesheet" href="atlas-ecology.css?v=20261119-visual">
@@ -19,7 +19,7 @@
   <link rel="stylesheet" href="atlas-category-overviews.css?v=20261119-visual">
   <link rel="stylesheet" href="detail-trim.css">
   <link rel="stylesheet" href="bird-compare.css?v=compact-mark-2">
-  <link rel="stylesheet" href="wing-reading.css?v=centred-wings-2">
+  <link rel="stylesheet" href="wing-reading.css?v=plumage-palette-1">
 </head>
 <body>
   <a class="skip" data-i18n="skip" href="#grid">跳到色格</a>
@@ -37,10 +37,14 @@
       </div>
     </section>
 
-        <details id="wingGuide"><summary>如何读羽翼图符</summary>
+        <details id="wingGuide"><summary>
+          <span id="wingGuideMark" aria-hidden="true"></span>
+          <span class="wing-guide-copy"><span class="wing-guide-title" data-i18n="guideTitle">如何读羽色谱</span>
+            <span class="wing-guide-note" data-i18n="guideSummary">一鸟一谱，羽片越长，该色占比越高。</span></span>
+        </summary>
           <div id="wingGuideBody">
-            <p>每枚羽翼代表一种鸟。五片羽毛对应参考照片中鸟体的五种代表色，从最上方开始，沿顺时针方向由亮到暗排列。</p>
-            <p>同一枚羽翼中，羽片越长，表示这种颜色占比越高。每只鸟都以占比最高的一色作为最长羽片。比较不同鸟的颜色占比时，请看各自详情中的百分比。</p>
+            <p data-i18n="guideColours">每幅羽色谱代表一种鸟。五枚羽片对应参考照片中鸟体的五种代表色，从最上方开始，沿顺时针方向由亮到暗排列。</p>
+            <p data-i18n="guideScale">同一幅色谱中，羽片越长，这种颜色在鸟体中的占比越高。每幅色谱都以占比最高的颜色绘制最长的羽片。比较不同鸟的颜色占比时，可查看各自详情中的百分比。</p>
           </div>
         </details></div>
     </header>
@@ -121,23 +125,23 @@
       <footer class="pickerFooter"><span id="pickerCount" aria-live="polite"></span><button type="submit" id="applyComparison" disabled>开始对照</button></footer>
     </form>
   </dialog>
-  <script src="atlas-i18n.js?v=20261203-photos"></script>
+  <script src="atlas-i18n.js?v=plumage-palette-1"></script>
   <script src="atlas-data.js?v=20261119-visual"></script>
   <script src="atlas-sort.js?v=20261119-visual"></script>
   <script src="bird-intros.js?v=20261119-visual"></script>
   <script src="atlas-ecology-data.js?v=20261119-visual"></script>
   <script src="atlas-analysis.js?v=20261119-visual"></script>
   <script src="atlas-wings.js?v=20261119-visual"></script>
-  <script src="atlas-pie.js?v=20261119-visual"></script>
+  <script src="atlas-pie.js?v=plumage-palette-1"></script>
   <script src="atlas-ecology.js?v=plain-citations-1"></script>
   <script src="atlas-comparison-details.js?v=20261119-visual"></script>
   <script src="atlas-population-data.js?v=20261119-visual"></script>
   <script src="atlas-visuals.js?v=20261119-visual"></script>
-  <script src="specimen.js?v=centred-wings-2"></script>
+  <script src="specimen.js?v=plumage-palette-1"></script>
   <script src="atlas-category-overviews.js?v=20261119-visual"></script>
   <script src="atlas-explorer.js?v=20261203-photos"></script>
 
   <script src="bird-compare.js?v=compact-mark-2"></script>
-  <script src="atlas.js?v=wing-guide-events-2"></script>
+  <script src="atlas.js?v=level-preview-plumage-1"></script>
 </body>
 </html>

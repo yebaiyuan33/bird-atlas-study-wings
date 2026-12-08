@@ -94,8 +94,13 @@
     figure.append(svg,el("figcaption","",text("五色占比","Colour shares")));
     const wingFigure=el("figure","sp-chart sp-chart-wings");
     const wing=window.AtlasView.wing(bird);
-    wingFigure.append(wing,el("figcaption","",text("羽翼图符","Wing glyph")));
-    wingFigure.setAttribute("aria-label",I.birdName(bird)+" · "+text("五种代表色由亮到暗顺时针排列，羽长表示鸟体颜色相对占比。","Five representative colours run clockwise from light to dark. Feather length shows their relative shares on the bird."));
+    wing.removeAttribute("aria-hidden");
+    wing.setAttribute("role","group");
+    wing.setAttribute("aria-label",I.birdName(bird)+" · "+text("羽色谱","Plumage palette"));
+    window.AtlasPie.bindColourControls(wing,{
+      onHighlight:index=>previewColour(index,"wing"),onSelect:index=>chooseColour(index,"wing")
+    });
+    wingFigure.append(wing,el("figcaption","",text("羽色谱","Plumage palette")));
     ui.glyphs.replaceChildren(wingFigure,figure);
     // Keep the overview's scale and geometry, but centre the painted silhouette in the detail figure.
     const bounds=wing.getBBox();
@@ -110,8 +115,12 @@
     const active=preview??selected;
     [...ui.views.children].forEach((b,i)=>b.setAttribute("aria-pressed",String(selected===null&&view===i)));
     [...ui.swatches.children].forEach(b=>{b.setAttribute("aria-pressed",String(selected===Number(b.dataset.colorIndex)));b.classList.toggle("isActive",active===Number(b.dataset.colorIndex));b.classList.toggle("isDimmed",active!==null&&active!==Number(b.dataset.colorIndex));});
-    ui.colorHint.textContent=selected===null?text("指向色饼或色块看占比，点击定位","Hover over the pie or swatches for shares. Click to locate."):text("再次点击恢复照片","Click again to restore photo");
-    ui.glyphs.querySelectorAll("[data-color-index]").forEach(shape=>shape.style.opacity=active===null||Number(shape.dataset.colorIndex)===active?"1":".16");
+    ui.colorHint.textContent=selected===null?text("指向羽片、扇区或色卡看占比，点击定位","Hover or focus to see a colour’s share. Select to locate it."):text("再选同一色即可取消定位","Select the same colour again to clear.");
+    ui.glyphs.querySelectorAll("[data-color-index]").forEach(shape=>{
+      const index=Number(shape.dataset.colorIndex);
+      shape.style.opacity=active===null||index===active?"1":".16";
+      shape.setAttribute("aria-pressed",String(selected===index));
+    });
     ui.readout.replaceChildren();
     if(active!==null){const ink=el("i");ink.style.background=bird.colors[active];const code=el("span","sp-readout-hex",bird.colors[active]);const share=el("strong","",((window.AtlasPie.shares(bird)?.[active]||0)*100).toFixed(1)+"%");ui.readout.append(ink,code,share);}
     else ui.readout.append(el("span","sp-readout-hint",text("羽片由亮到暗顺时针排列。羽片越长，这种颜色在照片鸟体中的占比越高。","Feathers run clockwise from light to dark. Longer feathers show larger colour shares on the bird in this photograph.")));

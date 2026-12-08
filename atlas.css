@@ -717,7 +717,7 @@ main{padding:20px clamp(32px,4vw,104px) 36px}
 #grid.labelledGrid .tile:enabled:hover .tileName { color:var(--ink); }
 #grid.labelledGrid.levelGrid .groupName { align-self:flex-start; padding:2px 0; }
 #grid.labelledGrid.levelGrid .groupName:focus-visible { outline:2px solid var(--muted); outline-offset:4px; }
-#grid.labelledGrid.levelGrid:not(.zoomLevels) .orderTiles { gap:8px; }
+#grid.labelledGrid.levelGrid:not(.zoomLevels) .orderTiles { gap:4px 8px; }
 #grid.labelledGrid.ribbonGrid .orderTiles { row-gap:12px; }
 .lang-en #grid.labelledGrid .tile .tileName { font-size:10px; }
 
