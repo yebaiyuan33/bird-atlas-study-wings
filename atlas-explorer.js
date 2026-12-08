@@ -183,19 +183,38 @@
       finally{if(serial===motionSerial){activeAnimations.forEach(a=>a.cancel());activeAnimations=[];moving=false;document.body.classList.remove('exMoving');}}
     })();
   }
+  function showScrollCue(direction, activate, up){
+    if(nav.getAttribute('aria-label')!==direction){
+      nav.replaceChildren(el('span','exScrollLine'),el('span','exScrollLabel',direction));
+      nav.setAttribute('aria-label',direction);
+    }
+    nav.toggleAttribute('data-up',up);
+    nav.hidden=false;
+    nav.onclick=activate;
+  }
+  function updateComparisonCue(){
+    if(state.mode!=='compare'||analysis.hidden)return;
+    const inAnalysis=analysis.getBoundingClientRect().top<=32;
+    const direction=inAnalysis?tr('向上滚动 · 返回对比','Scroll up · Return to comparison'):tr('向下滚动 · 查看分析','Scroll down · Explore analysis');
+    showScrollCue(direction,()=>{
+      const target=inAnalysis?$('contextLine'):analysis;
+      target.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+    },inAnalysis);
+  }
   function render(){
     bridge?.clearPreview('navigation');
     if(!bridge)return;const compare=state.mode==='compare';nav.hidden=compare;panel.hidden=compare||view!=='overview';custom.hidden=compare||view!=='atlas'||!(['habitats','provinces'].includes(state.mode)||(state.mode==='levels'&&customScope));
     const hidden=!compare&&(view==='overview'||!custom.hidden);document.querySelector('.catalog').hidden=hidden;
     document.body.classList.toggle('exOverview',!compare&&view==='overview');document.body.classList.toggle('exCustom',!custom.hidden);document.body.classList.toggle('exCompareGroups',compare&&state.comparisonMode!=='bird');
     $('ecologyFilters').hidden=true;
-    if(compare){analysis.hidden=state.comparisonMode==='bird';if(!analysis.hidden)renderComparison();return;}
-    analysis.hidden=true;nav.replaceChildren();nav.className='exScrollCue';
+    if(compare){
+      analysis.hidden=state.comparisonMode==='bird';
+      if(!analysis.hidden){renderComparison();updateComparisonCue();}
+      return;
+    }
+    analysis.hidden=true;
     const direction=view==='atlas'?tr('向下滚动 · 查看分析','Scroll down · Explore analysis'):tr('向上滚动 · 返回图谱','Scroll up · Return to atlas');
-    const handle=el('span','exScrollLine');nav.append(handle,el('span','exScrollLabel',direction));
-    nav.setAttribute('tabindex','0');nav.setAttribute('role','button');nav.setAttribute('aria-label',direction+tr('。也可按回车切换。','. Press Enter to switch.'));
-    nav.title=direction;nav.onclick=()=>setView(view==='atlas'?'overview':'atlas',true);
-    nav.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();setView(view==='atlas'?'overview':'atlas',true);}};
+    showScrollCue(direction,()=>setView(view==='atlas'?'overview':'atlas',true),view==='overview');
     nav.hidden=!!state.selecting;
 
     if(view==='overview')overview();else if(!custom.hidden)renderCustom();
@@ -233,6 +252,7 @@
   }
   function turn(delta){lastSwitch=performance.now();wheelTotal=0;setView(delta>0?'overview':'atlas',true);}
   function installGestures(){
+    window.addEventListener('scroll',updateComparisonCue,{passive:true});
     window.addEventListener('wheel',e=>{
       if(moving&&!document.querySelector('dialog[open]')&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&Math.abs(e.deltaY)>Math.abs(e.deltaX)){e.preventDefault();return;}
       if(e.ctrlKey||e.metaKey||e.shiftKey||Math.abs(e.deltaX)>Math.abs(e.deltaY)||!canTurn(e.target,e.deltaY))return;
@@ -256,7 +276,7 @@
     },{passive:true});
   }
   window.AtlasExplorer={
-    init(callbacks){bridge=callbacks;const catalog=document.querySelector('.catalog');nav=el('nav','exNav');nav.id='explorerNav';panel=el('div','exPanel');panel.id='analysisPanel';custom=el('div','exCustomAtlas');custom.id='ecologyAtlas';analysis=el('div','exComparisonAnalysis');analysis.id='groupComparisonAnalysis';catalog.before(nav,$('pinned'),panel,custom);catalog.append(analysis);analysis.hidden=true;installGestures();},
+    init(callbacks){bridge=callbacks;const catalog=document.querySelector('.catalog');nav=el('button','exScrollCue');nav.type='button';nav.id='explorerNav';panel=el('div','exPanel');panel.id='analysisPanel';custom=el('div','exCustomAtlas');custom.id='ecologyAtlas';analysis=el('div','exComparisonAnalysis');analysis.id='groupComparisonAnalysis';catalog.before(nav,$('pinned'),panel,custom);catalog.append(analysis);analysis.hidden=true;installGestures();},
     update(next){const newSignature=[next.mode,next.mode==='families'?next.order:'',next.mode==='families'?next.family:''].join('|');if(signature!==newSignature){cancelMotion();if(next.mode!=='compare'&&state.mode!=='compare')view='atlas';if(next.mode!==state.mode&&!['habitats','provinces','levels'].includes(next.mode))customScope='';signature=newSignature;}if(next.selecting)view='atlas';state=next;render();},
     filter, setView, navigate,
     pool(mode){return ['habitats','provinces','levels'].includes(mode)&&customScope?A().groups(mode).find(g=>g.key===customScope)?.birds||window.ATLAS.birds:window.ATLAS.birds;},

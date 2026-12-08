@@ -9,21 +9,6 @@
     if (content !== undefined) node.textContent = content;
     return node;
   };
-  function linkedText(content) {
-    const body = el("p", "comparisonSourceText");
-    let cursor = 0;
-    for (const match of String(content).matchAll(/https?:\/\/[^\s<>"']+/gu)) {
-      body.append(document.createTextNode(content.slice(cursor, match.index)));
-      const a = el("a", "", match[0]);
-      a.href = match[0];
-      a.target = "_blank";
-      a.rel = "noopener noreferrer";
-      body.append(a);
-      cursor = match.index + match[0].length;
-    }
-    body.append(document.createTextNode(content.slice(cursor)));
-    return body;
-  }
   function imageViews(figure, bird) {
     const image = figure.querySelector("img");
     if (!image) return;
@@ -36,7 +21,7 @@
     status.setAttribute("role", "status");
     figure.append(status);
     image.decoding = "async";
-    const choices = [["original", 1], ["reconstruction", 2], ["mask", 3]];
+    const choices = [["original", 1], ["reconstruction", 2]];
     const setView = (key, assetIndex) => {
       for (const button of views.children) button.setAttribute("aria-pressed", String(button.dataset.view === key));
       status.hidden = true;
@@ -61,7 +46,7 @@
     figure.after(views);
     setView("original", 1);
   }
-  function colourChart(section,bird){
+  function colourChart(section,bird,openBird){
     const panel=section.querySelector(".comparisonPalette"),visual=section.querySelector(".comparisonVisual"),codes=section.querySelector(".comparisonHex");
     if(!panel||!visual||!codes||!window.AtlasPie)return;
     panel.classList.add("comparisonPiePalette");
@@ -71,27 +56,36 @@
     const oldContent=el("div","comparisonSecondaryVisual");while(visual.firstChild)oldContent.append(visual.firstChild);
     let selected=null,preview=null;
     const paint=()=>{
-      const index=preview??selected;window.AtlasPie.highlight(svg,index);
+      const index=preview??selected;window.AtlasPie.highlight(svg,index);window.AtlasPie.highlight(wing,index);
       codes.querySelectorAll("[data-color-index]").forEach(row=>{const i=Number(row.dataset.colorIndex);row.classList.toggle("isDimmed",index!==null&&i!==index);row.classList.toggle("isActive",i===index);row.setAttribute("aria-pressed",String(i===selected));});
       readout.textContent=index===null?(en?"Hover a colour to see its share":"悬浮颜色，查看占比"):bird.colors[index]+" · "+((window.AtlasPie.shares(bird)?.[index]||0)*100).toFixed(1)+"%";
     };
     const choose=index=>{selected=index===null?null:(selected===index?null:index);preview=null;paint();};
     const svg=window.AtlasPie.draw(bird,window.AtlasView.palette(bird),{interactive:true,onHighlight:index=>{preview=index;paint();},onSelect:choose});
     svg.classList.add("comparisonMainPie");visual.append(svg,readout,oldContent);
-    for(const [key,title] of [["pie",t("colourPie")],["graphic",en?"Graphic view":"图形视图"]]){
+    const wing=window.AtlasView.wing(bird);
+    wing.removeAttribute("aria-hidden");
+    wing.setAttribute("role","group");
+    wing.setAttribute("aria-label",I.birdName(bird)+" · 羽色谱");
+    wing.classList.add("comparisonWing");
+    window.AtlasPie.bindColourControls(wing,{onHighlight:index=>{preview=index;paint();},onSelect:choose});
+    oldContent.replaceChildren(wing);
+    oldContent.hidden=true;
+    for(const [key,title] of [["pie",t("colourPie")],["wing","羽色谱"]]){
       const b=el("button","",title);b.type="button";b.dataset.view=key;b.setAttribute("aria-pressed",String(key==="pie"));
-      b.onclick=()=>{const isPie=key==="pie";svg.hidden=!isPie;readout.hidden=!isPie;oldContent.hidden=isPie;[...tabs.children].forEach(btn=>btn.setAttribute("aria-pressed",String(btn.dataset.view===key)));};tabs.append(b);
+      b.onclick=()=>{const isPie=key==="pie";svg.toggleAttribute("hidden",!isPie);oldContent.hidden=isPie;[...tabs.children].forEach(btn=>btn.setAttribute("aria-pressed",String(btn.dataset.view===key)));};
+      tabs.append(b);
     }
-    oldContent.hidden=true;panel.querySelector(".comparisonPaletteHeading")?.after(tabs);
+    panel.querySelector(".comparisonPaletteHeading")?.after(tabs);
     const detail=el("button","comparisonOpenDetail",en?"View bird details ↗":"查看鸟种详情 ↗");detail.type="button";
-    detail.onclick=()=>oldContent.querySelector(".tile")?.click();panel.append(detail);
+    detail.onclick=()=>openBird(bird,"compare_detail");panel.append(detail);
     codes.querySelectorAll("[data-color-index]").forEach(row=>{
       const index=Number(row.dataset.colorIndex);row.tabIndex=0;row.setAttribute("role","button");row.setAttribute("aria-label",bird.colors[index]+" · "+((window.AtlasPie.shares(bird)?.[index]||0)*100).toFixed(1)+"%");
       row.addEventListener("pointerenter",()=>{preview=index;paint();});row.addEventListener("pointerleave",()=>{preview=null;paint();});row.addEventListener("focus",()=>{preview=index;paint();});row.addEventListener("blur",()=>{preview=null;paint();});row.addEventListener("click",()=>choose(index));
       row.addEventListener("keydown",event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();choose(index);}if(event.key==="Escape"){event.stopPropagation();choose(null);}});
     });paint();
   }
-  function enrich(section, bird) {
+  function enrich(section, bird, openBird) {
     if (!section || !bird || section.dataset.recordEnriched === "true") return;
     section.dataset.recordEnriched = "true";
     section.dataset.birdId = bird.id;
@@ -104,7 +98,7 @@
     else heading?.after(identity);
     const photo = section.querySelector(".comparisonPhoto");
     if (photo) imageViews(photo, bird);
-    colourChart(section,bird);
+    colourChart(section,bird,openBird);
     const details = el("div", "comparisonRecord");
     const ecology = window.AtlasEcology?.render(bird, { compact: true });
     if (ecology) {

@@ -11,14 +11,14 @@
   <link rel="stylesheet" href="atlas-theme.css?v=20261119-visual">
   <link rel="stylesheet" href="atlas-comparison.css?v=20261119-visual">
   <link rel="stylesheet" href="atlas-ecology.css?v=20261119-visual">
-  <link rel="stylesheet" href="atlas-comparison-details.css?v=20261119-visual">
+  <link rel="stylesheet" href="atlas-comparison-details.css?v=full-compare-3">
   <link rel="stylesheet" href="atlas-selection.css?v=20261119-visual">
   <link rel="stylesheet" href="atlas-pie.css?v=20261119-visual">
-  <link rel="stylesheet" href="atlas-explorer.css?v=20261203-photos">
+  <link rel="stylesheet" href="atlas-explorer.css?v=study-cue-2">
   <link rel="stylesheet" href="atlas-visuals.css?v=20261119-visual">
   <link rel="stylesheet" href="atlas-category-overviews.css?v=20261119-visual">
   <link rel="stylesheet" href="detail-trim.css">
-  <link rel="stylesheet" href="bird-compare.css?v=compact-mark-2">
+  <link rel="stylesheet" href="bird-compare.css?v=full-compare-3">
   <link rel="stylesheet" href="wing-reading.css?v=plumage-key-2">
 </head>
 <body>
@@ -27,12 +27,10 @@
     <header class="masthead">
       <div class="mastheadTitle"><h1><button id="homeTitle" type="button" data-i18n-label="resetAtlas">Discovering the Colours of China’s Nationally Protected Wild Birds</button></h1><p>中国国家重点保护野生鸟类颜色发现</p></div>
       <div class="mastheadAside"><span id="atlasStats"></span>
-    <section id="markedBirdBar" aria-label="鸟种标记与对比" hidden>
+    <section id="markedBirdBar" aria-label="鸟种标记" hidden>
       <span id="markedBirdPhoto" aria-hidden="true" hidden></span>
-      <div class="mark-description"><strong id="markedBirdName" aria-live="polite"></strong><span id="markPickHint" role="status"></span></div>
+      <button id="markedBirdName" type="button" title="查看已标记鸟种" aria-live="polite"></button>
       <div class="mark-actions">
-        <button id="chooseMarkedPartner" type="button" title="选择另一只鸟进行对比">对比</button>
-        <button id="cancelBirdPicking" type="button" hidden>取消选择</button>
         <button id="clearMarkedBird" type="button" title="取消标记" aria-label="取消标记">×</button>
       </div>
     </section>
@@ -67,7 +65,7 @@
           <button type="button" data-zoom="large" aria-pressed="false" data-i18n="levelLarge">放大</button>
         </div>
         
-        <button id="startBirdCompare" class="compareEntry" type="button">双鸟对比</button>
+        <button id="startBirdCompare" class="compareEntry" type="button">对比</button>
       </div>
         <div class="matchTools" id="matchTools" hidden><span id="matchCount" class="srOnly" aria-live="polite"></span><button id="locate" type="button" data-i18n="locate" hidden>定位匹配</button><button id="clear" type="button" data-i18n="clear" hidden>清除筛选</button></div>
     </section>
@@ -109,13 +107,9 @@
   <dialog id="detailDialog" data-i18n-label="detail" aria-label="鸟种详情"><div class="detailFrame">
     <div class="detailNav"><button id="closeDetail" data-i18n="return" type="button" autofocus>← 返回总览</button><div class="bird-detail-actions">
         <button id="markDetailBird" type="button" aria-label="标记这只鸟" aria-pressed="false" title="标记这只鸟"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 3.5h12v17l-6-4-6 4z"/></svg><span>标记</span></button>
-        <button id="pickMarkedPartner" type="button" title="选择另一只鸟进行对比" hidden>对比</button>
+        <button id="pickMarkedPartner" type="button" title="选择另一只鸟进行对比">与其他鸟种对比</button>
       </div></div><section id="specimen"></section>
   </div></dialog>
-  <dialog id="birdCompareDialog" aria-labelledby="birdCompareTitle">
-    <div class="bird-compare-frame"><header class="bird-compare-header"><button id="closeBirdCompare" type="button" autofocus>← 返回图谱</button>
-      <h2 id="birdCompareTitle">双鸟对比</h2></header><div id="birdCompareColumns"></div></div>
-  </dialog>
   <dialog id="comparisonPicker" aria-labelledby="pickerTitle">
     <form id="comparisonForm">
       <header class="pickerHeader"><div><h2 id="pickerTitle">选择对象</h2><p data-i18n="pickerHint">选择 2–4 个对象。</p></div><button id="closePicker" data-i18n-label="pickerClose" type="button" aria-label="关闭选择面板">×</button></header>
@@ -134,14 +128,14 @@
   <script src="atlas-wings.js?v=20261119-visual"></script>
   <script src="atlas-pie.js?v=plumage-palette-1"></script>
   <script src="atlas-ecology.js?v=plain-citations-1"></script>
-  <script src="atlas-comparison-details.js?v=20261119-visual"></script>
+  <script src="atlas-comparison-details.js?v=full-compare-3"></script>
   <script src="atlas-population-data.js?v=20261119-visual"></script>
   <script src="atlas-visuals.js?v=20261119-visual"></script>
   <script src="specimen.js?v=plumage-key-2"></script>
   <script src="atlas-category-overviews.js?v=20261119-visual"></script>
-  <script src="atlas-explorer.js?v=group-hover-2"></script>
+  <script src="atlas-explorer.js?v=study-cue-2"></script>
 
-  <script src="bird-compare.js?v=compact-mark-2"></script>
-  <script src="atlas.js?v=group-hover-2"></script>
+  <script src="bird-compare.js?v=full-compare-3"></script>
+  <script src="atlas.js?v=full-compare-3"></script>
 </body>
 </html>
