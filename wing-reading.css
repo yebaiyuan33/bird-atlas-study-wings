@@ -1,0 +1,52 @@
+#wingGuide {
+  position: relative;
+  font-size: 12px;
+  color: var(--muted);
+}
+#wingGuide summary { cursor: pointer; }
+#wingGuide summary:hover, #wingGuide[open] summary { color: var(--ink); }
+#wingGuide summary:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+#wingGuideBody {
+  position: absolute; z-index: 20; right: 0; top: calc(100% + 9px);
+  box-sizing: border-box; width: min(300px, 82vw);
+  padding: 14px 16px; background: var(--bg, #fff); border: 1px solid var(--rule);
+  font-size: 13px; line-height: 1.65; color: var(--ink);
+}
+#wingGuideBody p { margin: 0; }
+#wingGuideBody p + p { margin-top: 8px; }
+
+#specimen .sp-redesigned .sp-glyphs {
+  grid-template-columns: minmax(0,1.15fr) minmax(0,.85fr);
+  align-items: stretch; gap: 4px; margin: 0 auto; max-width: 450px;
+}
+#specimen .sp-redesigned .sp-chart {
+  display: grid; grid-template-rows: 204px auto; place-items: center;
+  width: 100%; max-width: none; row-gap: 5px;
+}
+#specimen .sp-redesigned .sp-chart-wings > svg {
+  width: min(100%, 210px); height: 204px; max-height: none;
+}
+#specimen .sp-redesigned .sp-chart-wings [data-color-index] { cursor: default; }
+#specimen .sp-redesigned .sp-chart-pie > svg {
+  width: min(60%, 104px); height: auto; max-height: none;
+}
+#specimen .sp-redesigned .sp-chart figcaption { font-size: 12px; }
+#specimen .sp-redesigned .sp-chart-readout {
+  width: 100%; min-height: 32px; height: auto; box-sizing: border-box;
+  padding: 4px 0; justify-content: center;
+}
+#specimen .sp-readout-hint { font-size: 12px; line-height: 1.5; }
+@media (max-width:799px) {
+  #detailDialog #specimen .sp-redesigned { display: grid; grid-template-columns: minmax(0,1fr); gap: 14px; }
+  #detailDialog #specimen .sp-redesigned > .sp-media,
+  #detailDialog #specimen .sp-redesigned > .sp-notes { display: contents; }
+  #detailDialog #specimen .sp-redesigned .sp-identity { order: 0; }
+  #detailDialog #specimen .sp-redesigned .sp-photo { order: 1; }
+  #detailDialog #specimen .sp-redesigned .sp-views { order: 2; }
+  #detailDialog #specimen .sp-redesigned .sp-palette-panel { order: 3; }
+  #detailDialog #specimen .sp-redesigned .sp-intro { order: 4; }
+  #detailDialog #specimen .sp-redesigned .sp-population { order: 5; }
+  #detailDialog #specimen .sp-redesigned .sp-family { order: 6; }
+  #detailDialog #specimen .sp-redesigned .sp-ecology { order: 7; }
+  #detailDialog #specimen .sp-redesigned .sp-provenance { order: 8; }
+}

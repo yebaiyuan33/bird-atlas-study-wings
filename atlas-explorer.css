@@ -176,5 +176,4 @@ body.exMoving .plot,body.exMoving #analysisPanel,body.exMoving #ecologyAtlas{poi
 
 .exGroupRail .exFlock{row-gap:var(--ex-row-gap,12px)}
 
-.exBird .birdPhoto{width:100%;height:60px;max-width:70px;object-fit:contain;pointer-events:none}
-.exGroupRail .exBird .birdPhoto{height:48px;flex:none}
+.exBird > svg.wingGlyph { pointer-events:none; }

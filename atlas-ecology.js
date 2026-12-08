@@ -17,7 +17,7 @@
     more:["展开其余 {n} 个省级地区","Show {n} more province-level regions"],
     active:["已选 {n} 项","{n} selected"]
   };
-  const text=(key,values={})=>Object.entries(values).reduce((s,[k,v])=>s.split("{"+k+"}").join(v),words[key][I.language()==="en"?1:0]);
+  const text=(key,values={})=>Object.entries(values).reduce((s,[k,v])=>s.replaceAll("{"+k+"}",v),words[key][I.language()==="en"?1:0]);
   const label=(kind,key)=>data[kind]?.[key]?.[I.language()] || key;
   const el=(tag,cls,value)=>{const node=document.createElement(tag);if(cls)node.className=cls;if(value!=null)node.textContent=value;return node;};
   let host=null,change=()=>{},state={habitat:"",province:""},mode="catalog",ui={};
@@ -65,20 +65,24 @@
     update();
   }
   function setMode(next){mode=next;if(host)host.hidden=next!=="catalog";}
-  function linkedText(value){
-    const p=el("p","ecologySourceText");let cursor=0;
-    for(const match of String(value).matchAll(/https?:\/\/[^\s<>"']+/gu)){
-      p.append(document.createTextNode(value.slice(cursor,match.index)));
-      const a=el("a","",match[0]);a.href=match[0];a.target="_blank";a.rel="noopener noreferrer";p.append(a);
-      cursor=match.index+match[0].length;
-    }
-    p.append(document.createTextNode(String(value).slice(cursor)));return p;
+  function citation(value){
+    const addresses = [];
+    const lines = String(value).split(/\r?\n/).map(line => line.replace(/https?:\/\/[^\s<>"']+/gu, address => {
+      addresses.push(address);
+      const record = address.match(/^https?:\/\/(?:www\.)?inaturalist\.org\/(photos|observations)\/(\d+)\/?$/i);
+      if (!record) return "";
+      if (record[1] === "observations" && /观测记录/.test(line)) return record[2];
+      const label = record[1] === "photos" ? "照片编号" : "观测记录";
+      return label + " " + record[2];
+    }).trim()).filter(Boolean);
+    if (lines.length) return lines.join(" · ");
+    return addresses.map(address => address.replace(/^https?:\/\//i,"")).join(" · ");
   }
   function sourceGroup(parent,title,values){
     const list=[...new Set((Array.isArray(values)?values:[values]).filter(Boolean))];
     if(!list.length)return;
     const section=el("section","ecologySourceGroup");section.append(el("h5","",text(title)));
-    list.forEach(value=>section.append(linkedText(value)));parent.append(section);
+    list.forEach(value=>section.append(el("p","ecologySourceText",citation(value))));parent.append(section);
   }
   function recordList(records,concise=false){
     const list=el("ul","ecologyRecords");
@@ -124,7 +128,7 @@
     for(const [title,values] of groups){
       const sources=[...new Set((Array.isArray(values)?values:[values]).filter(value=>typeof value==="string"&&value.trim()))];
       const group=el("section","birdSourceGroup");group.append(el("h4","",title));
-      if(sources.length)sources.forEach(value=>group.append(linkedText(value)));
+      if(sources.length)sources.forEach(value=>group.append(el("p","ecologySourceText",citation(value))));
       else group.append(el("p","ecologySourceText",I.language()==="en"?"Not recorded":"暂无来源记录"));
       body.append(group);
     }
@@ -136,23 +140,13 @@
     const entries=new Map();
     const groups=[[I.t("photoSource"),[bird.source]],[text("habitatSources"),item.habitatSources||[]],[I.language()==="en"?"Province sources":"省份来源",item.provinceSources||[]]];
     for(const [role,values] of groups)for(const value of values.filter(Boolean)){
-      const urls=String(value).match(/https?:\/\/[^\s<>"']+/gu)||[];
-      const key=urls.join("|")||value;
-      if(entries.has(key)){entries.get(key).roles.push(role);continue;}
-      entries.set(key,{roles:[role],value,urls});
+      if(!entries.has(value))entries.set(value,new Set());
+      entries.get(value).add(role);
     }
     const list=el("div","birdSourceList");
-    for(const {roles,value,urls} of entries.values()){
+    for(const [value,roles] of entries){
       const item=el("span","birdSourceItem");
-      item.append(el("span","birdSourceRole",roles.join(" / ")+"："));
-      if(urls.length){
-        let label=String(value).slice(0,String(value).indexOf(urls[0])).trim()||new URL(urls[0]).hostname;
-        const pages=label.match(/；PDF页.+/);if(pages)label=label.slice(0,pages.index);
-        const link=el("a","",label);link.href=urls[0];link.target="_blank";link.rel="noopener noreferrer";link.title=value;link.setAttribute("aria-label",value);item.append(link);
-        const remainder=String(value).slice(String(value).indexOf(urls[0])+urls[0].length).trim();
-        if(remainder&&!/https?:/.test(remainder))item.append(el("span","birdSourceCredit"," · "+remainder.replace(/\s*\n\s*/g," · ")));
-        urls.slice(1).forEach((url,i)=>{const a=el("a",""," ["+(i+2)+"]");a.href=url;a.target="_blank";a.rel="noopener noreferrer";item.append(a);});
-      }else item.append(el("span","",value));
+      item.append(el("span","birdSourceRole",[...roles].join(" / ")+"："),document.createTextNode(citation(value)));
       list.append(item);
     }
     if(!entries.size)list.append(el("span","",I.language()==="en"?"Not recorded":"暂无来源记录"));

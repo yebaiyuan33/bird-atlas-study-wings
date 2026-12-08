@@ -3,52 +3,73 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="color-scheme" content="light">
-  <title>国家重点保护鸟类</title>
+  <meta name="color-scheme" content="dark light">
+  <title>Discovering the Colours of China’s Nationally Protected Wild Birds</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="specimen.css?v=20261119-visual">
   <link rel="stylesheet" href="atlas.css?v=20261203-photos">
   <link rel="stylesheet" href="atlas-theme.css?v=20261119-visual">
   <link rel="stylesheet" href="atlas-comparison.css?v=20261119-visual">
   <link rel="stylesheet" href="atlas-ecology.css?v=20261119-visual">
+  <link rel="stylesheet" href="atlas-comparison-details.css?v=20261119-visual">
   <link rel="stylesheet" href="atlas-selection.css?v=20261119-visual">
+  <link rel="stylesheet" href="atlas-pie.css?v=20261119-visual">
   <link rel="stylesheet" href="atlas-explorer.css?v=20261203-photos">
-  <link rel="stylesheet" href="experiment.css">
+  <link rel="stylesheet" href="atlas-visuals.css?v=20261119-visual">
+  <link rel="stylesheet" href="atlas-category-overviews.css?v=20261119-visual">
+  <link rel="stylesheet" href="detail-trim.css">
+  <link rel="stylesheet" href="bird-compare.css?v=compact-mark-2">
+  <link rel="stylesheet" href="wing-reading.css?v=centred-wings-2">
 </head>
-<body class="preparing">
-  <div id="preparation" class="preparation">
-    <p id="preparationMessage" role="status" aria-live="polite">正在准备鸟类图鉴…</p>
-    <button type="button" id="retryPreparation" hidden>重新加载</button>
-  </div>
+<body>
   <a class="skip" data-i18n="skip" href="#grid">跳到色格</a>
-  <main inert aria-busy="true" aria-label="国家重点保护鸟类">
+  <main aria-label="中国国家重点保护野生鸟类颜色发现">
     <header class="masthead">
-      <div class="mastheadTitle"><h1><button id="homeTitle" type="button" data-i18n-label="resetAtlas">国家重点保护鸟类</button></h1></div>
-      <div class="mastheadAside"><span id="atlasStats"></span></div>
+      <div class="mastheadTitle"><h1><button id="homeTitle" type="button" data-i18n-label="resetAtlas">Discovering the Colours of China’s Nationally Protected Wild Birds</button></h1><p>中国国家重点保护野生鸟类颜色发现</p></div>
+      <div class="mastheadAside"><span id="atlasStats"></span>
+    <section id="markedBirdBar" aria-label="鸟种标记与对比" hidden>
+      <span id="markedBirdPhoto" aria-hidden="true" hidden></span>
+      <div class="mark-description"><strong id="markedBirdName" aria-live="polite"></strong><span id="markPickHint" role="status"></span></div>
+      <div class="mark-actions">
+        <button id="chooseMarkedPartner" type="button" title="选择另一只鸟进行对比">对比</button>
+        <button id="cancelBirdPicking" type="button" hidden>取消选择</button>
+        <button id="clearMarkedBird" type="button" title="取消标记" aria-label="取消标记">×</button>
+      </div>
+    </section>
+
+        <details id="wingGuide"><summary>如何读羽翼图符</summary>
+          <div id="wingGuideBody">
+            <p>每枚羽翼代表一种鸟。五片羽毛对应参考照片中鸟体的五种代表色，从最上方开始，沿顺时针方向由亮到暗排列。</p>
+            <p>同一枚羽翼中，羽片越长，表示这种颜色占比越高。每只鸟都以占比最高的一色作为最长羽片。比较不同鸟的颜色占比时，请看各自详情中的百分比。</p>
+          </div>
+        </details></div>
     </header>
-    <section class="filters" aria-label="检索与排列">
+    <section class="filters" aria-label="Bird filters">
       <div class="taxControls">
-        <form class="search" id="nameSearch" role="search">
+        <label class="search">
           <svg aria-hidden="true" viewBox="0 0 20 20"><circle cx="8" cy="8" r="5.5"/><path d="m12.5 12.5 4.5 4.5"/></svg>
-          <input type="search" id="search" data-i18n-label="searchLabel" data-i18n-placeholder="search"><button type="submit">搜索</button>
-        </form>
+          <input type="search" id="search" data-i18n-label="searchLabel" data-i18n-placeholder="search"><kbd>/</kbd>
+        </label>
         <div class="plotOrder"><select id="arrangement" data-i18n-label="arrangement"><option value="catalog" selected data-i18n="catalogView">全部鸟类</option><option value="orders" data-i18n="orderView">按目浏览</option><option value="families" data-i18n="familyView">按科浏览</option><option value="levels" data-i18n="levelView">按等级预览</option><option value="habitats" data-i18n="habitatView">按生存环境浏览</option><option value="provinces" data-i18n="provinceView">按省份浏览</option></select></div>
         <select id="order" data-i18n-label="orderFilter"><option value="" data-i18n="allOrders">全部目</option></select>
         <select id="family" data-i18n-label="familyFilter"><option value="" data-i18n="allFamilies">全部科</option></select>
       </div>
       <div class="viewControls">
         <select id="levelFilter" data-i18n-label="levelFilter"><option value="" data-i18n="allLevels">全部等级</option><option value="一级" data-i18n="classI">国家一级保护</option><option value="二级" data-i18n="classII">国家二级保护</option></select>
-        <label id="sortField" class="toolbarSelect"><span>按色彩属性排序</span><select id="colorSort"><option value="light" selected data-i18n="light">明 → 暗</option><option value="hue" data-i18n="hue">色相渐变</option><option value="warm" data-i18n="warm">暖 → 冷</option><option value="chroma" data-i18n="chroma">低 → 高彩度</option></select></label>
-        <label class="toolbarSelect"><span>按颜色筛选</span><select id="hueFilter" data-i18n-label="colourFilter"><option value="" data-i18n="allColours">全部颜色</option><option value="0" data-i18n="red">红橙</option><option value="1" data-i18n="yellow">黄</option><option value="2" data-i18n="green">绿</option><option value="3" data-i18n="cyan">青</option><option value="4" data-i18n="blue">蓝</option><option value="5" data-i18n="purple">紫</option><option value="6" data-i18n="neutral">近中性</option></select></label>
+        <label id="sortField" class="toolbarSelect"><span class="srOnly" data-i18n="colourOrder">色彩排序</span><select id="colorSort"><option value="light" selected data-i18n="light">明 → 暗</option><option value="hue" data-i18n="hue">色相渐变</option><option value="warm" data-i18n="warm">暖 → 冷</option><option value="chroma" data-i18n="chroma">低 → 高彩度</option></select></label>
+        <select id="hueFilter" data-i18n-label="colourFilter"><option value="" data-i18n="allColours">全部颜色</option><option value="0" data-i18n="red">红橙</option><option value="1" data-i18n="yellow">黄</option><option value="2" data-i18n="green">绿</option><option value="3" data-i18n="cyan">青</option><option value="4" data-i18n="blue">蓝</option><option value="5" data-i18n="purple">紫</option><option value="6" data-i18n="neutral">近中性</option></select>
         <div id="levelViews" class="levelViews" role="group" data-i18n-label="levelDisplay" hidden>
           <button type="button" data-zoom="overview" aria-pressed="true" data-i18n="levelOverview">全局</button>
           <button type="button" data-zoom="large" aria-pressed="false" data-i18n="levelLarge">放大</button>
         </div>
+        
+        <button id="startBirdCompare" class="compareEntry" type="button">双鸟对比</button>
       </div>
         <div class="matchTools" id="matchTools" hidden><span id="matchCount" class="srOnly" aria-live="polite"></span><button id="locate" type="button" data-i18n="locate" hidden>定位匹配</button><button id="clear" type="button" data-i18n="clear" hidden>清除筛选</button></div>
     </section>
     <div id="ecologyFilters"></div>
-    <section aria-label="鸟类总览" class="catalog">
+    <section aria-label="Bird colour atlas" class="catalog">
+      <div id="pinned" class="comparisonPrompt" hidden><div id="comparisonAnchor" aria-hidden="true"></div><div class="comparisonPromptText" role="status" aria-live="polite"><strong id="comparisonPromptTitle"></strong><span id="comparisonPromptHint"></span></div><div class="comparisonPromptActions"><button id="chooseFromAll" type="button" data-i18n="browseAllBirds">浏览全部鸟类</button><button id="cancelComparison" type="button" data-i18n="cancelSelection">取消对照</button></div></div>
       <div class="plotInfo" hidden>
         <fieldset id="familyOrderField" class="familyOrderField" hidden><legend class="srOnly" data-i18n="familyOrdering">各科排列方式</legend><div class="familyOrderChoices"><label><input type="radio" name="familyOrder" value="count"><span data-i18n="countOrder">数量排列</span></label><label><input type="radio" name="familyOrder" value="taxonomy" checked><span data-i18n="taxonomyOrder">按目归组</span></label></div></fieldset>
       <nav id="ribbonNav" data-i18n-label="scroll" class="ribbonNav" aria-label="横向浏览各科" hidden>
@@ -61,6 +82,12 @@
       </div>
       <div id="contextLine" class="contextLine" hidden>
         <div class="contextPath"><button id="backOverview" data-i18n="overview" type="button">← 全部鸟目</button><h2 id="contextTitle"></h2><span id="contextCount"></span></div>
+        <div id="comparisonModes" role="group" data-i18n-label="comparisonModes" hidden>
+          <button type="button" data-compare="bird" data-i18n="compareBird">鸟种对照</button>
+          <button type="button" data-compare="family" data-i18n="compareFamily">科间对照</button>
+          <button type="button" data-compare="order" data-i18n="compareOrder">鸟目对照</button>
+        </div>
+        <button id="editComparison" type="button" aria-haspopup="dialog" hidden>选择对象</button>
       </div>
       <details class="mobileOrders" id="mobileOrders">
         <summary>鸟目索引（23）</summary><nav id="orderIndex" data-i18n-label="indexOrders" aria-label="跳转至鸟目"></nav>
@@ -76,23 +103,41 @@
   </main>
   <div id="tip" role="tooltip" hidden></div>
   <dialog id="detailDialog" data-i18n-label="detail" aria-label="鸟种详情"><div class="detailFrame">
-    <div class="detailNav"><button id="closeDetail" data-i18n="return" type="button" autofocus>← 返回总览</button></div><section id="specimen"></section>
+    <div class="detailNav"><button id="closeDetail" data-i18n="return" type="button" autofocus>← 返回总览</button><div class="bird-detail-actions">
+        <button id="markDetailBird" type="button" aria-label="标记这只鸟" aria-pressed="false" title="标记这只鸟"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 3.5h12v17l-6-4-6 4z"/></svg><span>标记</span></button>
+        <button id="pickMarkedPartner" type="button" title="选择另一只鸟进行对比" hidden>对比</button>
+      </div></div><section id="specimen"></section>
   </div></dialog>
-  <script src="atlas-compat.js?v=123ba75377d0"></script>
-  
-  <script src="condition.js?v=cbe809ee4844"></script>
-  <script src="atlas-i18n.js?v=7033409bee4f"></script>
-  <script src="atlas-data.js?v=f83858a5fe5d"></script>
-  <script src="atlas-sort.js?v=9720e4ae2286"></script>
-  <script src="bird-intros.js?v=7606a2b59c51"></script>
-  <script src="atlas-ecology-data.js?v=de0db02547fe"></script>
-  <script src="atlas-analysis.js?v=bac4b895280e"></script>
-  <script src="atlas-wings.js?v=5611c61bfea6"></script>
-  <script src="atlas-ecology.js?v=b577c282a489"></script>
-  <script src="atlas-population-data.js?v=a641e447238e"></script>
-  <script src="specimen.js?v=9e01006d2cc3"></script>
-  <script src="atlas-explorer.js?v=59b88d9780b5"></script>
-  <script src="atlas.js?v=10f1d7c55c1e"></script>
-  <script src="prepare-view.js?v=667ddd803b7d"></script>
+  <dialog id="birdCompareDialog" aria-labelledby="birdCompareTitle">
+    <div class="bird-compare-frame"><header class="bird-compare-header"><button id="closeBirdCompare" type="button" autofocus>← 返回图谱</button>
+      <h2 id="birdCompareTitle">双鸟对比</h2></header><div id="birdCompareColumns"></div></div>
+  </dialog>
+  <dialog id="comparisonPicker" aria-labelledby="pickerTitle">
+    <form id="comparisonForm">
+      <header class="pickerHeader"><div><h2 id="pickerTitle">选择对象</h2><p data-i18n="pickerHint">选择 2–4 个对象。</p></div><button id="closePicker" data-i18n-label="pickerClose" type="button" aria-label="关闭选择面板">×</button></header>
+      <input id="pickerSearch" type="search" placeholder="搜索" aria-label="搜索">
+      <div id="pickerChosen" class="pickerChosen" aria-live="polite"></div>
+      <div id="pickerList" class="pickerList"></div><p id="pickerEmpty" data-i18n="pickerEmpty" hidden>没有匹配的对象</p>
+      <footer class="pickerFooter"><span id="pickerCount" aria-live="polite"></span><button type="submit" id="applyComparison" disabled>开始对照</button></footer>
+    </form>
+  </dialog>
+  <script src="atlas-i18n.js?v=20261203-photos"></script>
+  <script src="atlas-data.js?v=20261119-visual"></script>
+  <script src="atlas-sort.js?v=20261119-visual"></script>
+  <script src="bird-intros.js?v=20261119-visual"></script>
+  <script src="atlas-ecology-data.js?v=20261119-visual"></script>
+  <script src="atlas-analysis.js?v=20261119-visual"></script>
+  <script src="atlas-wings.js?v=20261119-visual"></script>
+  <script src="atlas-pie.js?v=20261119-visual"></script>
+  <script src="atlas-ecology.js?v=plain-citations-1"></script>
+  <script src="atlas-comparison-details.js?v=20261119-visual"></script>
+  <script src="atlas-population-data.js?v=20261119-visual"></script>
+  <script src="atlas-visuals.js?v=20261119-visual"></script>
+  <script src="specimen.js?v=centred-wings-2"></script>
+  <script src="atlas-category-overviews.js?v=20261119-visual"></script>
+  <script src="atlas-explorer.js?v=20261203-photos"></script>
+
+  <script src="bird-compare.js?v=compact-mark-2"></script>
+  <script src="atlas.js?v=wing-guide-events-2"></script>
 </body>
 </html>

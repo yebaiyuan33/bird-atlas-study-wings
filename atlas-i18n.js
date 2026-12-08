@@ -31,7 +31,7 @@
     format:["格式","Format"], introduction:["简介","About this bird"], introPending:["该鸟种的简介正在核实。","The species description is being verified."],
     resetAtlas:["清空所有设置，返回初始界面","Reset all settings and return to the initial view"],
     levelEmpty:["当前范围没有该等级的鸟种","No birds at this level in the current selection"],
-    skip:["跳到鸟类总览","Skip to palettes"], search:["中文名或学名","Name, scientific name or ID"], searchLabel:["搜索中文名或学名","Search birds by name, scientific name or ID"],
+    skip:["跳到色格","Skip to palettes"], search:["鸟名、学名或编号","Name, scientific name or ID"], searchLabel:["搜索鸟名、学名或编号","Search birds by name, scientific name or ID"],
     allOrders:["全部目","All orders"], allFamilies:["全部科","All families"], orderFilter:["按目筛选","Filter by order"], familyFilter:["按科筛选","Filter by family"],
     orderView:["按目浏览","Orders"], familyView:["按科浏览","Families"], catalogView:["全部鸟类","All birds"], levelView:["按等级预览","Protection levels"], levelFilter:["保护等级筛选","Filter protection level"], allLevels:["全部等级","All levels"], arrangement:["浏览方式","Browse by"],
     colourOrder:["色彩排序","Colour order"], light:["明 → 暗","Light → dark"], hue:["色相渐变","Hue spectrum"], warm:["暖 → 冷","Warm → cool"], chroma:["低 → 高彩度","Muted → vivid"],
@@ -44,7 +44,7 @@
     comparisonSlot:["第 {n} 个对照对象","Comparison item {n}"], searchOrders:["搜索目名","Search orders"],
     indexOrders:["鸟目索引","Order index"], indexFamilies:["科索引","Family index"], jumpOrder:["跳至鸟目","Jump to order"], jumpFamily:["所有科","All families"],
     scroll:["横向浏览各科","Browse families horizontally"], scrollPosition:["横向浏览位置","Horizontal position"], scrollPrevious:["向前浏览","Scroll back"], scrollNext:["向后浏览","Scroll forward"],
-    paletteRegion:["鸟类总览，可滚动浏览","Bird palettes; scroll to explore"], keyboard:["方向键移动，回车打开鸟种详情","Use arrow keys to move and Enter to open bird details"],
+    paletteRegion:["鸟种色格，可滚动浏览","Bird palettes; scroll to explore"], keyboard:["方向键移动，回车打开鸟种详情","Use arrow keys to move and Enter to open bird details"],
     detail:["鸟种详情","Bird details"], return:["← 返回总览","← Back to atlas"], previous:["上一种","Previous bird"], next:["下一种","Next bird"],
     pickerHint:["选择 2–4 个对象。","Choose 2–4 items to compare."], pickerClose:["关闭选择面板","Close selection panel"], pickerSearch:["搜索科名或目名","Search families or orders"], pickerEmpty:["没有匹配的对象","No matches"],
     pickerCount:["已选 {n} / 4","{n} / 4 selected"], pickerApply:["对照所选 {n} 项","Compare {n} items"], pickerStart:["开始对照","Start comparison"], remove:["移除{name}","Remove {name}"],
@@ -63,8 +63,8 @@
     "鸡形目":"Gamebirds","雁形目":"Waterfowl","鸊鷉目":"Grebes","鸽形目":"Pigeons","沙鸡目":"Sandgrouse","夜鹰目":"Nightjars & swifts","鹃形目":"Cuckoos","鸨形目":"Bustards","鹤形目":"Cranes & rails","鸻形目":"Shorebirds","鹱形目":"Tubenoses","鹳形目":"Storks","鲣鸟目":"Suliform birds","鹈形目":"Pelecaniform birds","鹰形目":"Hawks & allies","鸮形目":"Owls","咬鹃目":"Trogons","犀鸟目":"Hornbills","佛法僧目":"Coraciiform birds","啄木鸟目":"Woodpeckers","隼形目":"Falcons","鹦鹉目":"Parrots","雀形目":"Passerines",
     "雉科":"Pheasants","鸭科":"Ducks & geese","鸊鷉科":"Grebes","鸠鸽科":"Pigeons & doves","沙鸡科":"Sandgrouse","蛙口夜鹰科":"Frogmouths","凤头雨燕科":"Treeswifts","雨燕科":"Swifts","杜鹃科":"Cuckoos","鸨科":"Bustards","秧鸡科":"Rails","鹤科":"Cranes","石鸻科":"Thick-knees","鹮嘴鹬科":"Ibisbill","鸻科":"Plovers","水雉科":"Jacanas","鹬科":"Sandpipers","燕鸻科":"Pratincoles","鸥科":"Gulls & terns","海雀科":"Auks","信天翁科":"Albatrosses","鹳科":"Storks","军舰鸟科":"Frigatebirds","鲣鸟科":"Boobies","鸬鹚科":"Cormorants","鹮科":"Ibises & spoonbills","鹭科":"Herons","鹈鹕科":"Pelicans","鹗科":"Osprey","鹰科":"Hawks & eagles","鸱鸮科":"Typical owls","草鸮科":"Barn owls","咬鹃科":"Trogons","犀鸟科":"Hornbills","蜂虎科":"Bee-eaters","翠鸟科":"Kingfishers","啄木鸟科":"Woodpeckers","隼科":"Falcons","鹦鹉科":"Parrots","八色鸫科":"Pittas","阔嘴鸟科":"Broadbills","黄鹂科":"Orioles","卷尾科":"Drongos","鸦科":"Crows & jays","山雀科":"Tits","百灵科":"Larks","苇莺科":"Reed warblers","鹎科":"Bulbuls","莺鹛科":"Warbler-babblers","绣眼鸟科":"White-eyes","林鹛科":"Tree babblers","幽鹛科":"Ground babblers","噪鹛科":"Laughingthrushes","旋木雀科":"Treecreepers","鳾科":"Nuthatches","椋鸟科":"Starlings","鸫科":"Thrushes","鹟科":"Flycatchers","岩鹨科":"Accentors","朱鹀科":"Przevalski’s finch","燕雀科":"Finches","鹀科":"Buntings"
   };
-  // The participant interface uses Chinese in both conditions.
-  const lang="zh";
+  // Every launch opens the English wing overview; language can be changed in this session.
+  let lang="zh";
   function t(key, values={}) {
     const value=copy[key]?.[lang==="en"?1:0] ?? key;
     return value.replace(/\{(\w+)\}/g,(_,name)=>values[name]??"");
@@ -80,6 +80,11 @@
     document.querySelectorAll("[data-taxon]").forEach(e=>e.textContent=taxon(e.dataset.taxon));
     document.querySelectorAll("[data-species-count]").forEach(e=>e.textContent=t("species",{n:e.dataset.speciesCount}));
   }
-  window.AtlasI18n={t,taxon,birdName,apply,language:()=>lang,taxa};
+  function setLanguage(next){
+    if(lang===next)return;
+    lang=next;
+    apply();document.dispatchEvent(new Event("atlaslanguagechange"));
+  }
+  window.AtlasI18n={t,taxon,birdName,apply,language:()=>lang,setLanguage,taxa};
   apply();
 })();
