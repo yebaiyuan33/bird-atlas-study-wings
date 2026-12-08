@@ -101,7 +101,9 @@
       onHighlight:index=>previewColour(index,"wing"),onSelect:index=>chooseColour(index,"wing")
     });
     wingFigure.append(wing,el("figcaption","",text("羽色谱","Plumage palette")));
-    ui.glyphs.replaceChildren(wingFigure,figure);
+    const colourKey=el("div","sp-colour-key");
+    colourKey.append(figure,ui.swatches);
+    ui.glyphs.replaceChildren(wingFigure,colourKey);
     // Keep the overview's scale and geometry, but centre the painted silhouette in the detail figure.
     const bounds=wing.getBBox();
     if (bounds.width && bounds.height) {
@@ -116,7 +118,7 @@
     [...ui.views.children].forEach((b,i)=>b.setAttribute("aria-pressed",String(selected===null&&view===i)));
     [...ui.swatches.children].forEach(b=>{b.setAttribute("aria-pressed",String(selected===Number(b.dataset.colorIndex)));b.classList.toggle("isActive",active===Number(b.dataset.colorIndex));b.classList.toggle("isDimmed",active!==null&&active!==Number(b.dataset.colorIndex));});
     ui.colorHint.textContent=selected===null?text("指向羽片、扇区或色卡看占比，点击定位","Hover or focus to see a colour’s share. Select to locate it."):text("再选同一色即可取消定位","Select the same colour again to clear.");
-    ui.glyphs.querySelectorAll("[data-color-index]").forEach(shape=>{
+    ui.glyphs.querySelectorAll("svg [data-color-index]").forEach(shape=>{
       const index=Number(shape.dataset.colorIndex);
       shape.style.opacity=active===null||index===active?"1":".16";
       shape.setAttribute("aria-pressed",String(selected===index));

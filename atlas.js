@@ -143,9 +143,14 @@
     grid.replaceChildren(fragment);lastCapacity=-2;
   }
 
+  let previewTimer = 0, previewTile = null, dismissedTile = null;
   function clearTip(reason) {
+    clearTimeout(previewTimer);
+    previewTile = null;
+    dismissedTile = null;
     if (!$("tip").hidden) window.AtlasStudyInteraction?.endPhoto(typeof reason === "string" ? reason : reason?.type || "hide");
     $("tip").hidden = true;
+    $("tip").classList.remove("birdPreview");
   }
   let tipFocusTrigger = "focus";
   function focusWithOrigin(node, trigger) {
@@ -153,8 +158,49 @@
     tipFocusTrigger = trigger;
     try { node?.focus({preventScroll:true}); } finally { tipFocusTrigger = previous; }
   }
-  function showTip(bird, x, y, trigger = tipFocusTrigger) {
+  function showTip(bird, x, y, trigger = tipFocusTrigger, tile = tiles.get(bird.id), entryGroup = null) {
     const tip = $("tip");
+    if (activeMode !== "compare") {
+      if (dismissedTile === tile || previewTile === tile) return;
+      clearTip("next_bird");
+      previewTile = tile;
+      const show = () => {
+        if (tile.disabled || detail.open || document.hidden || !tile.getClientRects().length) {
+          clearTip("unavailable");
+          return;
+        }
+        const art = document.createElement("div");
+        art.className = "birdPreviewArt";
+        const wing = window.AtlasView.wing(bird);
+        const photo = new Image();
+        photo.alt = birdName(bird);
+        photo.src = bird.assets[1];
+        art.append(wing, photo);
+        const name = document.createElement("strong"), meta = document.createElement("span");
+        name.textContent = birdName(bird);
+        meta.textContent = "№ " + pad(bird.id) + " · " + taxon(bird.fam);
+        tip.replaceChildren(art, name, meta);
+        tip.classList.add("birdPreview");
+        tip.hidden = false;
+        const bounds = wing.getBBox(), box = wing.viewBox.baseVal;
+        if (bounds.width && bounds.height) {
+          const x = bounds.x + (bounds.width - box.width) / 2;
+          const y = bounds.y + (bounds.height - box.height) / 2;
+          wing.setAttribute("viewBox", [x, y, box.width, box.height].join(" "));
+        }
+        const r = tile.getBoundingClientRect(), gap = 8, width = tip.offsetWidth, height = tip.offsetHeight;
+        const left = r.right + gap + width <= innerWidth - gap ? r.right + gap : r.left - width - gap;
+        tip.style.left = Math.max(gap, Math.min(innerWidth - width - gap, left)) + "px";
+        const bottomLimit = innerHeight - height - gap;
+        const pane = tile.closest(".exGroupRail, .exScopedFlock") || viewport;
+        const topLimit = Math.max(gap, Math.min(bottomLimit, pane.getBoundingClientRect().top));
+        tip.style.top = Math.max(topLimit, Math.min(bottomLimit, (r.top + r.bottom - height) / 2)) + "px";
+        window.AtlasStudyInteraction?.photoPreview(bird.id, trigger, entryGroup);
+      };
+      if (trigger === "pointer") previewTimer = setTimeout(show, 140);
+      else show();
+      return;
+    }
     tip.textContent = pad(bird.id) + "　" + birdName(bird) + "　" + taxon(bird.fam) + (shapesShown() && grid.dataset.display!=="photos" && !window.AtlasShapes.shares(bird) ? " · "+t("sharesMissing") : "");
     tip.hidden = false;
     window.AtlasStudyInteraction?.photoPreview(bird.id, trigger);
@@ -960,6 +1006,12 @@
     picker.close();renderArrangement("compare");
   };
   document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && previewTile && !pinned && !detail.open && !picker.open) {
+      const tile = previewTile;
+      clearTip("escape");
+      dismissedTile = tile;
+      return;
+    }
     if(e.key==="Escape" && pinned && !detail.open && !picker.open){e.preventDefault();$("cancelComparison").click();}
     if (e.key==="/" && !detail.open && !picker.open && !e.ctrlKey && !e.metaKey && !e.altKey && !/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) {
       e.preventDefault();
@@ -968,6 +1020,8 @@
   });
   window.addEventListener("scroll", clearTip, {passive:true});
   window.addEventListener("blur", clearTip);
+  window.addEventListener("resize", clearTip);
+  document.addEventListener("visibilitychange", () => { if (document.hidden) clearTip("hidden"); });
   function translatePage(){
     for(const option of $("order").options)option.textContent=option.value?taxon(option.value):t("allOrders");
     families();
@@ -999,7 +1053,9 @@
   };
   window.AtlasExplorer.init({
     mode:(mode,keepScope=false)=>{if(!keepScope)window.AtlasExplorer.resetScope();$("order").value="";families();$("family").value="";renderArrangement(mode);window.scrollTo(0,0);},
-    order:enterOrder, family:key=>enterFamily(familyMap.get(key)), open:openBird, layout:()=>renderArrangement(activeMode,true)
+    order:enterOrder, family:key=>enterFamily(familyMap.get(key)), open:openBird, layout:()=>renderArrangement(activeMode,true),
+    showPreview:(bird,tile,trigger,group)=>showTip(bird,0,0,trigger,tile,group),
+    clearPreview:clearTip
   });
   window.AtlasEcology.init($("ecologyFilters"),()=>{apply();layout();});
   grid.dataset.display="wings";

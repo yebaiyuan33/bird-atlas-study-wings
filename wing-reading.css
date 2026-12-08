@@ -33,23 +33,38 @@
 #wingGuideBody p + p { margin-top: 8px; }
 
 #specimen .sp-redesigned .sp-glyphs {
-  grid-template-columns: minmax(0,1.15fr) minmax(0,.85fr);
-  align-items: stretch; gap: 4px; margin: 0 auto; max-width: 450px;
+  grid-template-columns: minmax(0, 1.25fr) minmax(185px, 1fr);
+  align-items: center; gap: 10px; margin: 0; max-width: none;
 }
 #specimen .sp-redesigned .sp-chart {
-  display: grid; grid-template-rows: 204px auto; place-items: center;
-  width: 100%; max-width: none; row-gap: 5px;
+  display: grid; place-items: center; align-content: center;
+  width: 100%; max-width: none; row-gap: 6px;
 }
 #specimen .sp-redesigned .sp-chart-wings > svg {
-  width: min(100%, 210px); height: 204px; max-height: none;
+  width: min(100%, 310px); height: auto; aspect-ratio: 1; max-height: none;
 }
 #specimen .sp-redesigned .sp-chart-wings [data-color-index] { cursor: pointer; }
 #specimen .sp-redesigned .sp-chart-wings [data-color-index]:focus-visible {
   stroke: var(--ink); stroke-width: 1.5px; vector-effect: non-scaling-stroke;
 }
 #specimen .sp-redesigned .sp-chart-pie > svg {
-  width: min(60%, 104px); height: auto; max-height: none;
+  width: clamp(46px, 4.2vw, 70px); height: auto; max-height: none;
 }
+.sp-colour-key {
+  width: 100%; box-sizing: border-box; border-left: 1px solid var(--rule);
+  padding-left: clamp(7px, .8vw, 16px); display: grid;
+  grid-template-columns: max-content minmax(0,1fr); align-items: center; gap: clamp(6px, .8vw, 14px);
+}
+#specimen .sp-colour-key .sp-swatches { width: 100%; margin: 0; grid-template-columns: minmax(0,1fr); gap: 2px; }
+#specimen .sp-colour-key .sp-chip {
+  display: grid; grid-template-rows: auto; grid-template-columns: minmax(10px,1fr) 7.6ch 4.8ch;
+  align-items: center; gap: 5px; padding: 5px 1px; min-height: 29px;
+  border: 0; border-bottom: 1px solid var(--rule); color: var(--ink);
+}
+#specimen .sp-colour-key .sp-chip:is(.isActive,[aria-pressed="true"]) { border-bottom-color: var(--ink); }
+#specimen .sp-colour-key .sp-ink { height: 12px; min-width: 10px; }
+#specimen .sp-colour-key .sp-hex { text-align: left; font-size: 11px; }
+#specimen .sp-colour-key .sp-share { min-width: 4ch; text-align: right; font-size: 12px; }
 #specimen .sp-redesigned .sp-chart figcaption { font-size: 12px; }
 #specimen .sp-redesigned .sp-chart-readout {
   width: 100%; min-height: 32px; height: auto; box-sizing: border-box;

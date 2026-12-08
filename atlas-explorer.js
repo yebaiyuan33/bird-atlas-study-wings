@@ -97,7 +97,23 @@
       section.style.setProperty('--ex-rows',Math.min(group.birds.length,6));
       header.append(btn(name(group),()=>navigate(state.mode,group.key),'exGroupName'),el('span','',group.birds.length+tr('种',' species')));section.append(header);
       const flock=el('div','exFlock'),ordered=group.birds.slice().sort((a,b)=>window.AtlasSort.compare(a,b,$('colorSort').value));
-      ordered.forEach(b=>{const button=btn('',()=>bridge.open(b,'group_wing','',{type:state.mode,key:group.key}),'exBird');button.dataset.id=b.id;button.setAttribute('aria-label',I.birdName(b)+', '+I.taxon(b.fam));button.title=I.birdName(b);button.append(glyph(b),el('span','',I.birdName(b)));flock.append(button);});section.append(flock);list.append(section);
+      const entryGroup={type:state.mode,key:group.key};
+      for (const bird of ordered) {
+        const card=btn('',()=>bridge.open(bird,'group_wing','',entryGroup),'exBird');
+        card.dataset.id=bird.id;
+        card.setAttribute('aria-label',I.birdName(bird)+', '+I.taxon(bird.fam));
+        card.append(glyph(bird),el('span','',I.birdName(bird)));
+        card.onpointermove=event=>{
+          if(!card.disabled && event.pointerType!=='touch') bridge.showPreview(bird,card,'pointer',entryGroup);
+        };
+        card.onfocus=()=>{
+          if(!card.disabled && card.matches(':focus-visible')) bridge.showPreview(bird,card,undefined,entryGroup);
+        };
+        card.onpointerleave=bridge.clearPreview;
+        card.onblur=bridge.clearPreview;
+        flock.append(card);
+      }
+      section.append(flock);list.append(section);
     }
     if(!g){
       const controls=el('nav','exRailControls'),jump=el('select'),range=el('input'),position=el('span','exRailPosition');
@@ -131,6 +147,7 @@
         list.scrollLeft=previousLeft;sync();
       });
     }
+    list.addEventListener('scroll',bridge.clearPreview,{capture:true,passive:true});
     custom.append(list);filter(allowed);
   }
   function filter(ids){allowed=ids;custom?.querySelectorAll('.exBird').forEach(b=>{b.disabled=!ids.has(Number(b.dataset.id));b.classList.toggle('dim',b.disabled);});}
@@ -167,6 +184,7 @@
     })();
   }
   function render(){
+    bridge?.clearPreview('navigation');
     if(!bridge)return;const compare=state.mode==='compare';nav.hidden=compare;panel.hidden=compare||view!=='overview';custom.hidden=compare||view!=='atlas'||!(['habitats','provinces'].includes(state.mode)||(state.mode==='levels'&&customScope));
     const hidden=!compare&&(view==='overview'||!custom.hidden);document.querySelector('.catalog').hidden=hidden;
     document.body.classList.toggle('exOverview',!compare&&view==='overview');document.body.classList.toggle('exCustom',!custom.hidden);document.body.classList.toggle('exCompareGroups',compare&&state.comparisonMode!=='bird');
